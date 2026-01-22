@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Dashboard Definitivo</title>
+<style>
+body{font-family:Inter,Arial,sans-serif;margin:0;background:#f7f7f7;color:#111}
+.container{max-width:1400px;margin:auto;padding:20px}
+h1{text-align:center;margin-bottom:20px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border-radius:14px;background:#e5e5e5;cursor:pointer;font-weight:600;color:#000}
+.tab.active{background:#cfcfcf}
+.section{display:none;background:#fff;border-radius:18px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.05)}
+.section.active{display:block}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;min-width:900px}
+th,td{border:1px solid #ddd;padding:8px;text-align:center}
+th{background:#efefef;white-space:nowrap}
+input[type=text],input[type=number],select{width:90%;padding:6px;border-radius:8px;border:1px solid #bbb}
+input[type=checkbox]{transform:scale(1.3)}
+.wallpapers{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px}
+.wall{border:1px solid #ddd;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px}
+.wall img{width:100%;height:120px;object-fit:cover;background:#eee}
+.wall input{margin-top:6px;width:90%}
+.ai-box{display:flex;flex-direction:column;gap:10px}
+.ai-log{border:1px solid #ccc;border-radius:10px;padding:10px;height:220px;overflow:auto;background:#fafafa}
+button{border:none;border-radius:10px;padding:8px 14px;background:#555;color:#fff;cursor:pointer}
+button:hover{background:#333}
+.small{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>PC Dashboard Definitivo</h1>
+
+<div class="tabs">
+<div class="tab active" onclick="openTab(0)">Aplicações</div>
+<div class="tab" onclick="openTab(1)">Jogos</div>
+<div class="tab" onclick="openTab(2)">Componentes</div>
+<div class="tab" onclick="openTab(3)">Preços Mensais</div>
+<div class="tab" onclick="openTab(4)">Wallpapers</div>
+<div class="tab" onclick="openTab(5)">IA PC</div>
+</div>
+
+<!-- APLICAÇÕES -->
+<div class="section active">
+<table>
+<tr><th>Aplicação</th><th>Função</th><th>Link</th><th>Feito</th></tr>
+<tr><td>Steam</td><td>Jogos</td><td><a href="https://store.steampowered.com" target="_blank">Oficial</a></td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Epic Games</td><td>Jogos grátis</td><td><a href="https://store.epicgames.com" target="_blank">Oficial</a></td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Discord</td><td>Comunicação</td><td><a href="https://discord.com" target="_blank">Oficial</a></td><td><input type="checkbox" data-save></td></tr>
+<tr><td>OBS Studio</td><td>Streaming</td><td><a href="https://obsproject.com" target="_blank">Oficial</a></td><td><input type="checkbox" data-save></td></tr>
+<tr><td>HWiNFO</td><td>Monitorização</td><td><a href="https://www.hwinfo.com" target="_blank">Oficial</a></td><td><input type="checkbox" data-save></td></tr>
+</table>
+</div>
+
+<!-- JOGOS -->
+<div class="section">
+<table>
+<tr><th>Jogo</th><th>Plataforma</th><th>Instalado</th></tr>
+<tr><td>Fortnite</td><td>Epic Games</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Valorant</td><td>Riot</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>CS2</td><td>Steam</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Apex Legends</td><td>Steam</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Genshin Impact</td><td>HoYoverse</td><td><input type="checkbox" data-save></td></tr>
+</table>
+</div>
+
+<!-- COMPONENTES -->
+<div class="section">
+<table>
+<tr><th>Componente</th><th>Escolha</th><th>Unidades</th><th>Pronto</th></tr>
+<tr><td>CPU</td><td>Ryzen 7 7700X</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Motherboard</td><td>ASUS PRIME B850M‑A WIFI</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>RAM</td><td><select data-save><option>Corsair DDR5 6000 CL38</option><option>Kingston DDR5 5600 CL40</option></select></td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>GPU</td><td><select data-save><option>RTX 5060 8GB</option><option>RTX 5060 Ti 16GB</option><option>RTX 5070</option></select></td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Cooler CPU</td><td><select data-save><option>Be Quiet Dark Rock 5</option><option>DeepCool AK620</option></select></td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Ventoinhas</td><td>Tempest ARGB 120mm</td><td>4</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Pasta térmica</td><td>Corsair XTM60</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>SSD</td><td>WD BLACK SN7100 1TB</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Fonte</td><td>ASUS TUF 750W Gold</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Caixa</td><td>Phanteks XT M3 RGB</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+<tr><td>Monitor</td><td>AOC 27" 280Hz</td><td>1</td><td><input type="checkbox" data-save></td></tr>
+</table>
+</div>
+
+<!-- PREÇOS -->
+<div class="section">
+<p class="small">Preenche manualmente. Os valores ficam guardados automaticamente no browser.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Componente</th><th>Fev</th><th>Mar</th><th>Abr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th><th>Nov</th><th>Dez</th></tr>
+<tr><td>CPU</td>${'<td><input type="number" data-save></td>'.repeat(11)}</tr>
+<tr>
+  <td>GPU</td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td>
+</tr>
+<tr>
+  <td>Motherboard</td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td>
+</tr>
+<tr>
+  <td>RAM</td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td>
+</tr>
+<tr>
+  <td>SSD</td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td><td><input></td>
+  <td><input></td><td><input></td><td><input></td>
+</tr>
+</table>
+</div>
+</div>
+
+<!-- WALLPAPERS -->
+<div class="section">
+<h3>LCD (5)</h3>
+<div class="wallpapers">
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper LCD"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper LCD"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper LCD"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper LCD"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper LCD"></div>
+</div>
+<h3>PC (5)</h3>
+<div class="wallpapers">
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper PC"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper PC"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper PC"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper PC"></div>
+<div class="wall"><img src=""><input type="text" placeholder="URL do wallpaper PC"></div>
+</div>
+</div>
+
+<!-- IA -->
+<div class="section">
+<div class="ai-box">
+<div class="ai-log" id="aiLog">IA PC pronta. Pergunta qualquer coisa sobre o teu setup.</div>
+<input type="text" id="aiInput" placeholder="Ex: este PC é equilibrado?">
+<button onclick="aiAsk()">Perguntar</button>
+</div>
+</div>
+
+</div>
+<script>
+function openTab(i){document.querySelectorAll('.tab').forEach((t,idx)=>t.classList.toggle('active',idx===i));document.querySelectorAll('.section').forEach((s,idx)=>s.classList.toggle('active',idx===i));}
+
+// Wallpapers preview
+document.addEventListener('input',e=>{if(e.target.matches('.wall input')){e.target.previousElementSibling.src=e.target.value}})
+
+// LocalStorage autosave
+const key='pc_dashboard_save';
+const fields=document.querySelectorAll('[data-save]');
+const saved=JSON.parse(localStorage.getItem(key)||'[]');
+fields.forEach((f,i)=>{if(saved[i]!==undefined){if(f.type==='checkbox')f.checked=saved[i];else f.value=saved[i];}
+f.addEventListener('input',()=>{const data=[...fields].map(x=>x.type==='checkbox'?x.checked:x.value);localStorage.setItem(key,JSON.stringify(data));});});
+
+// IA
+function aiAsk(){
+ const log=document.getElementById('aiLog');
+ const q=document.getElementById('aiInput').value.toLowerCase();
+ let r='';
+ if(q.includes('equilibrado')) r='Sim. O teu setup é muito equilibrado para gaming, streaming e multitasking.';
+ else if(q.includes('gaming')) r='Excelente para 1080p competitivo e 1440p em qualidade alta com DLSS.';
+ else if(q.includes('stream')) r='Usa NVENC no OBS. O CPU e a RAM aguentam streams longos sem stutter.';
+ else if(q.includes('temperatura')) r='Dark Rock 5 / AK620 são suficientes. Mantém airflow e monitora com HWiNFO.';
+ else if(q.includes('upgrade')) r='O upgrade mais impactante no futuro será a GPU. A plataforma AM5 dá margem.';
+ else r='Posso ajudar com gaming, streaming, upgrades, temperaturas e equilíbrio do setup.';
+ log.innerHTML+=`<br><b>Tu:</b> ${q}<br><b>IA:</b> ${r}`;
+ document.getElementById('aiInput').value='';
+}
+</script>
+</body>
+</html>
